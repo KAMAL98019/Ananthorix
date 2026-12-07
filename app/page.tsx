@@ -7,6 +7,7 @@ import OutcomePillars from "./components/site/sections/OutcomePillars";
 import AgentsShowcase from "./components/site/sections/AgentsShowcase";
 import CapabilitiesUniverse from "./components/site/sections/CapabilitiesUniverse";
 import ProjectShowcase from "./components/site/projects/ProjectShowcase";
+import BusinessPartners from "./components/site/sections/BusinessPartners";
 import TechnologyStack from "./components/site/sections/TechnologyStack";
 import EngineeringApproach from "./components/site/sections/EngineeringApproach";
 import HowWeWork from "./components/site/sections/HowWeWork";
@@ -62,6 +63,7 @@ export default function Home() {
       <CapabilitiesUniverse />
       <PricingGlimpse />
       <ProjectShowcase />
+      <BusinessPartners />
       <TechnologyStack />
       <EngineeringApproach />
       <HowWeWork />
