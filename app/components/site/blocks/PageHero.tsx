@@ -2,6 +2,7 @@ import Button from "../../ui/Button";
 import Container from "../../layout/Container";
 import Eyebrow from "../../ui/Eyebrow";
 import OrbitPoster from "./OrbitPoster";
+import Link from "next/link";
 import Magnetic from "../../motion/Magnetic";
 
 // Hero variants for homepage and template pages.
@@ -18,6 +19,7 @@ export default function PageHero({
   primary,
   secondary,
   children,
+  announcement,
 }: {
   variant?: HeroVariant;
   eyebrow?: string;
@@ -27,6 +29,8 @@ export default function PageHero({
   primary?: { label: string; href: string };
   secondary?: { label: string; href: string };
   children?: React.ReactNode;
+  // Optional news pill shown above the eyebrow, linking to the story on the page.
+  announcement?: { badge: string; text: string; href: string };
 }) {
   const isHome = variant === "home";
   return (
@@ -42,6 +46,22 @@ export default function PageHero({
       <Container className="relative">
         <div className={isHome ? "grid items-center gap-8 lg:grid-cols-12 lg:gap-6" : "max-w-4xl"}>
           <div className={isHome ? "lg:col-span-7" : undefined}>
+            {announcement && (
+              <Link
+                href={announcement.href}
+                className="group mb-6 inline-flex min-h-11 max-w-full items-center gap-3 rounded-chip border border-gold/60 bg-gold/10 py-1.5 pl-1.5 pr-4 text-small font-semibold text-fg-primary shadow-raised transition-colors hover:border-gold hover:bg-gold/20"
+              >
+                <span className="relative inline-flex shrink-0 items-center gap-1.5 rounded-chip bg-deep-blue px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-starlight">
+                  <span aria-hidden="true" className="relative flex size-2">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold opacity-75 motion-reduce:animate-none" />
+                    <span className="relative inline-flex size-2 rounded-full bg-gold" />
+                  </span>
+                  {announcement.badge}
+                </span>
+                <span className="min-w-0">{announcement.text}</span>
+                <span aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-x-0.5">→</span>
+              </Link>
+            )}
             {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
             <h1 id="hero-heading" className={`${isHome ? "type-display" : "type-h1"} mt-5 text-fg-primary`}>
               {headline}

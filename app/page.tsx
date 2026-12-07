@@ -57,13 +57,13 @@ export default function Home() {
       />
       <HeroSection />
       <TrustStrip />
+      <BusinessPartners />
       <ProblemsOutcomes />
       <OutcomePillars />
       <AgentsShowcase />
       <CapabilitiesUniverse />
       <PricingGlimpse />
       <ProjectShowcase />
-      <BusinessPartners />
       <TechnologyStack />
       <EngineeringApproach />
       <HowWeWork />

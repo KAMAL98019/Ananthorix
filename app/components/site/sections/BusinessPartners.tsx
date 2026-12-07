@@ -9,11 +9,11 @@ import { businessPartners } from "../../../content/partners";
 // Business partners: clients whose whole IT we build and run. Server-rendered, no client JavaScript.
 export default function BusinessPartners() {
   return (
-    <Section tone="surface1" labelledBy="partners-heading">
+    <Section id="partners" tone="surface1" labelledBy="partners-heading" className="scroll-mt-20">
       <Container>
         <SectionHeading
           id="partners-heading"
-          eyebrow="Business partners"
+          eyebrow="New · Business partners"
           title="Their full IT partner, not just a vendor."
           lead="For some clients we are the whole technology team: we build their systems, keep them running and add what the business needs next."
         />

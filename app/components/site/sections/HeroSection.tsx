@@ -7,6 +7,7 @@ export default function HeroSection() {
   return (
     <PageHero
       variant="home"
+      announcement={{ badge: "New", text: "We are now the full IT partner of SSS Furniture, Salem", href: "#partners" }}
       eyebrow={hero.eyebrow}
       headline={hero.headline}
       lead={hero.lead}
