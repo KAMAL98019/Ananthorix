@@ -72,6 +72,42 @@ export default function AgentPageTemplate({ agent }: { agent: AgentDef }) {
         </Section>
       )}
 
+      {/* 2c. Optional integration how-to */}
+      {agent.integrationGuide && (
+        <Section labelledBy={`${agent.slug}-integrate`}>
+          <Container>
+            <SectionHeading
+              id={`${agent.slug}-integrate`}
+              eyebrow="Step by step"
+              title={agent.integrationGuide.title}
+              lead={agent.integrationGuide.lead}
+            />
+            <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {agent.integrationGuide.steps.map((step, index) => (
+                <li key={step.title}>
+                  <Card kind="service" as="div">
+                    <p aria-hidden="true" className="font-mono text-[12px] font-semibold text-purple">
+                      {String(index + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="type-h4 mt-3 text-fg-primary">{step.title}</h3>
+                    <p className="type-small mt-3">{step.body}</p>
+                  </Card>
+                </li>
+              ))}
+            </ol>
+            <h3 className="type-h3 mt-16 text-fg-primary">{agent.integrationGuide.methodsTitle}</h3>
+            <dl className="mt-6 grid gap-6 md:grid-cols-3">
+              {agent.integrationGuide.methods.map((method) => (
+                <div key={method.name} className="border-t border-line-strong pt-5">
+                  <dt className="type-h4 text-fg-primary">{method.name}</dt>
+                  <dd className="type-small mt-2">{method.body}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        </Section>
+      )}
+
       {/* 3. What it does */}
       <Section labelledBy={`${agent.slug}-jobs`}>
         <Container>

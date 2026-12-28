@@ -257,10 +257,10 @@ export const services: ServiceDef[] = [
     slug: "crm-development",
     metaTitle: "Custom CRM Development",
     metaDescription: "CRM software development in India: custom pipelines, WhatsApp and email integrations, customer portals and data migration from your current CRM.",
-    seoTitle: "CRM Software Development in India",
+    seoTitle: "CRM Software Development Company in India",
     summary: "A CRM shaped around how your team sells and serves customers.",
     eyebrow: "Business Systems",
-    h1: "A CRM built around how your team actually sells",
+    h1: "Custom CRM software, built around how your team actually sells",
     lead: "We design a CRM around your sales process, connect it to the channels your customers use, and migrate your data without losing history.",
     heroChips: ["Custom CRM", "Pipeline", "Customer portals", "WhatsApp and email", "Migration"],
     problems: [

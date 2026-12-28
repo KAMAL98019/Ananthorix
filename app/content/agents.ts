@@ -36,6 +36,14 @@ export type AgentDef = {
     labels: [string, string];
     rows: { aspect: string; first: string; second: string }[];
   };
+  // Optional how-to block on connecting the agent, shown after the explainer.
+  integrationGuide?: {
+    title: string;
+    lead: string;
+    steps: { title: string; body: string }[];
+    methodsTitle: string;
+    methods: { name: string; body: string }[];
+  };
   // Services this agent connects to. Only live routes are rendered.
   relatedServices: { label: string; href: string }[];
 };
@@ -137,10 +145,10 @@ export const agents: AgentDef[] = [
   {
     slug: "crm-ai-agent",
     name: "CRM AI Agent",
-    metaTitle: "CRM AI Agent: AI Agents for Your CRM",
-    metaDescription: "A CRM AI Agent that summarises customers, prioritises today's leads, drafts follow-ups, flags at-risk deals and writes a weekly pipeline brief.",
+    metaTitle: "CRM AI Agent: Integrate AI Agents with Your CRM",
+    metaDescription: "See how to integrate an AI agent with your CRM: what it reads, what it may update, and where your team approves. Built by Anantorix, with indicative prices.",
     eyebrow: "AI Agent · CRM",
-    headline: "Your CRM, finally working for you.",
+    headline: "The CRM AI agent that keeps your CRM working for you.",
     lead: "The CRM AI Agent keeps customer records current, tells your team who to contact today, drafts the follow-up and flags the deals that are drifting.",
     problem: "Customer history is scattered, the CRM is out of date, and follow-ups depend on who remembers to do them.",
     outcomeLine: "A CRM your team trusts and uses every day.",
@@ -184,8 +192,8 @@ export const agents: AgentDef[] = [
     setupSteps,
     faq: [
       { q: "What does the CRM AI Agent do?", a: "It summarises customers, sets the day's priorities, drafts follow-ups, keeps routine records current within your rules and flags at-risk deals." },
-      { q: "Which CRM can it work with?", a: integrationNote },
-      { q: "Will it change our CRM records on its own?", a: "It can update records you have allowed it to change. Changes to key fields, such as deal value or stage on important deals, can require approval." },
+      { q: "Which CRM can it work with?", a: "Any CRM that allows access to its data, usually through an API. That covers most cloud CRMs as well as custom-built ones. We check your CRM, your plan and the access it allows before we agree the scope." },
+      { q: "Can an AI agent update records in our CRM?", a: "Yes. It can update records you have allowed it to change. Changes to key fields, such as deal value or stage on important deals, can require approval." },
       { q: "Does a person stay in control?", a: "Yes. Your team approves anything that commits the business or changes key records." },
       { q: "How is customer data used?", a: "Only the systems you connect are used, and the access the agent has is agreed with you during setup." },
       { q: "Can it follow our sales process?", a: "Yes. The stages, fields, risk signals and follow-up rules are configured to match how your team sells." },
@@ -208,6 +216,24 @@ export const agents: AgentDef[] = [
         { aspect: "Unusual situations", first: "Flags them to the owner with the reasons", second: "Does nothing unless a rule matches" },
         { aspect: "Human control", first: "Approval required for key changes and commitments", second: "Runs automatically once set up" },
         { aspect: "Best for", first: "Varied conversations and judgement calls", second: "Repetitive, predictable steps" },
+      ],
+    },
+    integrationGuide: {
+      title: "How to integrate an AI agent with your CRM",
+      lead: "Connect the agent to your CRM through its API, let it read before it writes, and widen its permissions one job at a time. The CRM stays your system of record. The agent works on top of it.",
+      steps: [
+        { title: "Pick one job", body: "Start with a single task that costs your team time, such as summarising accounts before calls or drafting follow-ups. One job is easier to test than ten." },
+        { title: "Clean the fields it needs", body: "The agent is only as good as the records it reads. Merge duplicates, fill in owners and agree what each deal stage means, for the fields that job uses." },
+        { title: "Connect with limited access", body: "Give the agent its own login or API key, limited to the records and fields it needs. Its changes then show up separately from your team's." },
+        { title: "Start read-only", body: "First let it summarise, prioritise and draft without saving anything. Your team compares its suggestions with what they would have done." },
+        { title: "Allow small updates", body: "Next, let it log notes, set reminders or fill in missing fields. Deal value, stage changes on key deals, deletions and messages that commit you stay behind approval." },
+        { title: "Review and widen", body: "Check what it did each week, correct the rules, and add the next job only when the first one is reliable." },
+      ],
+      methodsTitle: "Three ways to connect an AI agent to CRM data",
+      methods: [
+        { name: "CRM API", body: "The agent reads and updates records directly. This suits most cloud CRMs and custom CRMs. Check that your plan includes API access." },
+        { name: "Webhooks", body: "The CRM tells the agent when something happens, such as a new lead or a stage change, so it can act at that moment. Usually combined with the API." },
+        { name: "Scheduled import and export", body: "For older systems without an API, records are exchanged as files on a schedule. It works, but the agent sees data only as fresh as the last import." },
       ],
     },
     relatedServices: [
