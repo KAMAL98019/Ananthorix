@@ -9,7 +9,8 @@ export type NavItem = {
   allLabel?: string;
 };
 
-// Confirmed routes only. Industries and Insights are hidden until real content exists.
+// Confirmed routes only. The Industries hub and Insights are hidden until real content exists; the poultry page is live
+// and sits in the Solutions list.
 export const primaryNav: NavItem[] = [
   { label: "Solutions", href: "/services", children: services },
   { label: "AI Agents", href: "/ai-agents", children: agentRoutes, allLabel: "All AI Agents" },
@@ -28,6 +29,7 @@ export const footerExploreNav: RouteLink[] = [
   { label: "AI Agents", href: "/ai-agents" },
   { label: "Pricing", href: "/pricing" },
   { label: "SEO Services", href: "/seo-services" },
+  { label: "Poultry Farm Software", href: "/industries/poultry-software" },
   { label: "About", href: "/about" },
 ];
 

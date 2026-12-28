@@ -23,6 +23,7 @@ export const services: RouteLink[] = [
   { label: "UI/UX Design", href: "/services/ui-ux-design" },
   { label: "MVP Development", href: "/services/mvp-development" },
   { label: "SEO Services", href: "/seo-services" },
+  { label: "Poultry Farm Software", href: "/industries/poultry-software" },
 ];
 
 export const agentRoutes: RouteLink[] = [

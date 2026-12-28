@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Container from "../../layout/Container";
 import Section from "../../layout/Section";
 import SectionHeading from "../blocks/SectionHeading";
@@ -27,6 +28,13 @@ export default function CapabilitiesUniverse() {
             </li>
           ))}
         </ul>
+        <p className="type-body mt-10 text-fg-secondary">
+          Run a poultry business? See our{" "}
+          <Link href="/industries/poultry-software" className="font-semibold text-deep-blue underline underline-offset-4 hover:text-indigo">
+            poultry farm software
+          </Link>{" "}
+          for layer, broiler, hatchery, feed and egg sales.
+        </p>
       </Container>
     </Section>
   );

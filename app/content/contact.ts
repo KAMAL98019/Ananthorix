@@ -16,6 +16,6 @@ export const COMPANY_CONTACT = {
   locality: "Tiruchengode",
   region: "Tamil Nadu",
   country: "IN",
-  locationDisplay: "Tiruchengode, Tamil nadu",
+  locationDisplay: "Tiruchengode, Tamil Nadu",
   market: "India",
 } as const;
