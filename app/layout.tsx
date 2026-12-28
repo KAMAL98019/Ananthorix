@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import SiteHeader from "./components/site/SiteHeader";
 import SiteFooter from "./components/site/SiteFooter";
+import WhatsAppButton from "./components/site/WhatsAppButton";
 import { MotionProvider } from "./components/motion/MotionProvider";
 import ScrollProgress from "./components/motion/ScrollProgress";
 import AttributionCapture from "./components/analytics/AttributionCapture";
@@ -134,6 +135,7 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        <WhatsAppButton />
         </MotionProvider>
       </body>
     </html>

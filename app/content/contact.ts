@@ -19,3 +19,12 @@ export const COMPANY_CONTACT = {
   locationDisplay: "Tiruchengode, Tamil Nadu",
   market: "India",
 } as const;
+
+// The phone number is on WhatsApp (confirmed by the owner, 28 Dec 2026). The text is only a suggested first message:
+// the visitor can edit it before sending.
+export function whatsAppHref(topic?: string) {
+  const text = topic
+    ? `Hi Anantorix, I would like to know more about ${topic}.`
+    : "Hi Anantorix, I would like to discuss a project.";
+  return `https://wa.me/${COMPANY_CONTACT.phoneE164.replace("+", "")}?text=${encodeURIComponent(text)}`;
+}

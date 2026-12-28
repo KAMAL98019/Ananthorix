@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "../layout/Container";
 import Grid from "../layout/Grid";
-import { COMPANY_CONTACT } from "../../content/contact";
+import { COMPANY_CONTACT, whatsAppHref } from "../../content/contact";
 import { footerExploreNav, legalNav } from "./navigation";
 
 export default function SiteFooter() {
@@ -43,6 +43,11 @@ export default function SiteFooter() {
               <li>
                 <a href={COMPANY_CONTACT.phoneHref} className="inline-flex min-h-11 items-center text-fg-primary hover:text-deep-blue">
                   {COMPANY_CONTACT.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a href={whatsAppHref()} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-fg-primary hover:text-deep-blue">
+                  Chat on WhatsApp
                 </a>
               </li>
               <li className="min-h-11 py-3">{COMPANY_CONTACT.locationDisplay}</li>

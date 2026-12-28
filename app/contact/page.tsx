@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Breadcrumbs from "../components/site/blocks/Breadcrumbs";
 import JsonLd from "../components/site/blocks/JsonLd";
 import CosmicBanner, { CosmicEyebrow, cosmicPrimary, cosmicSecondary } from "../components/site/blocks/CosmicBanner";
 import Container from "../components/layout/Container";
 import Section from "../components/layout/Section";
-import { COMPANY_CONTACT } from "../content/contact";
+import { COMPANY_CONTACT, whatsAppHref } from "../content/contact";
 import { breadcrumbJsonLd, pageMetadata } from "../lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -28,6 +28,14 @@ const channels = [
     body: "Talk through your project directly. Calls are the quickest way to book a conversation.",
     value: COMPANY_CONTACT.phoneDisplay,
     href: COMPANY_CONTACT.phoneHref,
+  },
+  {
+    id: "whatsapp",
+    icon: MessageCircle,
+    title: "WhatsApp",
+    body: "Send a message in English or Tamil and we will reply there.",
+    value: COMPANY_CONTACT.phoneDisplay,
+    href: whatsAppHref(),
   },
   {
     id: "email",
@@ -64,7 +72,7 @@ export default function ContactPage() {
                 Let&apos;s talk about what your business needs.
               </h1>
               <p className="type-lead mt-6 text-starlight/75!">
-                Call or email us directly, or share a project brief in four short steps.
+                Call, WhatsApp or email us directly, or share a project brief in four short steps.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-3">
                 <Link href="/start-a-project" className={cosmicPrimary}>
@@ -82,7 +90,7 @@ export default function ContactPage() {
       <Section tone="surface1" labelledBy="contact-details-heading">
         <Container>
           <h2 id="contact-details-heading" className="type-h2 text-fg-primary">Contact details</h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
+          <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {channels.map(({ id, icon: Icon, title, body, value, href }) => (
               <li key={id} id={id} className="scroll-mt-28">
                 <div className="hover-lift flex h-full flex-col rounded-card border border-line bg-canvas p-6 shadow-raised md:p-8">

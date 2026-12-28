@@ -38,7 +38,7 @@ export const indexableRoutes: SitemapRoute[] = [
   { path: "/ai-agents/crm-ai-agent", priority: 0.8, changeFrequency: "monthly", updated: "2026-12-28" },
   { path: "/ai-agents/business-ai-agent", priority: 0.8, changeFrequency: "monthly" },
   { path: "/start-a-project", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/contact", priority: 0.7, changeFrequency: "monthly", updated: "2026-12-28" },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" },
   { path: "/how-we-work", priority: 0.6, changeFrequency: "monthly" },
   { path: "/security-and-data", priority: 0.6, changeFrequency: "monthly" },
