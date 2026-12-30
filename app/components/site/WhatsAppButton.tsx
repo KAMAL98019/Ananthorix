@@ -25,17 +25,11 @@ export default function WhatsAppButton() {
 
   const topic = TOPICS.find(([prefix]) => pathname.startsWith(prefix))?.[1];
 
-  const trackClick = () => {
-    const { gtag } = window as Window & { gtag?: (...args: unknown[]) => void };
-    gtag?.("event", "whatsapp_click", { page_path: pathname });
-  };
-
   return (
     <a
       href={whatsAppHref(topic)}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={trackClick}
       aria-label="Chat on WhatsApp (opens in a new tab)"
       className={cx(
         "fixed right-4 z-40 inline-flex size-12 items-center justify-center gap-2 rounded-full bg-[#0b7a5e] text-small font-semibold text-white shadow-floating transition-colors hover:bg-[#096650] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:right-6 sm:w-auto sm:px-4",

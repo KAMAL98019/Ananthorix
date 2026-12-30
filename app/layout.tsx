@@ -8,6 +8,7 @@ import WhatsAppButton from "./components/site/WhatsAppButton";
 import { MotionProvider } from "./components/motion/MotionProvider";
 import ScrollProgress from "./components/motion/ScrollProgress";
 import AttributionCapture from "./components/analytics/AttributionCapture";
+import ContactClickTracking from "./components/analytics/ContactClickTracking";
 
 // Typography per the Luminous White brief: Manrope headings, Inter body/UI, JetBrains Mono data labels.
 // next/font self-hosts these at build time.
@@ -96,6 +97,7 @@ export default function RootLayout({
         </a>
         <ScrollProgress />
         <AttributionCapture />
+        <ContactClickTracking />
 
         {/* Google Analytics (GA4) */}
         {GA_MEASUREMENT_ID && (

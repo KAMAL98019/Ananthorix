@@ -5,6 +5,7 @@ import Button from "../../ui/Button";
 import Card from "../../ui/Card";
 import { FieldError, Input, Label, Select, Textarea } from "../../ui/Field";
 import { SEO_BUDGET_OPTIONS, SEO_PACKAGES_OPTIONS } from "../../../lib/leads/seoSchema";
+import { trackSeoEnquiryGenerated } from "../../../lib/analytics";
 import { getAttribution } from "../../../lib/attribution";
 import { COMPANY_CONTACT } from "../../../content/contact";
 import { CheckCircle2, MessageSquare, PhoneCall } from "lucide-react";
@@ -167,7 +168,15 @@ export default function SeoEnquiryForm({
         return;
       }
 
-      setSubmittedRef(data.id || "SEO-" + Date.now().toString().slice(-6));
+      const enquiryId = data.id || "SEO-" + Date.now().toString().slice(-6);
+      trackSeoEnquiryGenerated({
+        enquiryId,
+        packageName: values.preferredPackage,
+        budget: values.budget,
+        utmSource: attribution.utm.source,
+        landingPage: attribution.landingPage,
+      });
+      setSubmittedRef(enquiryId);
     } catch {
       setGeneralError("Network connection interrupted. Please try again or message our team directly.");
     } finally {

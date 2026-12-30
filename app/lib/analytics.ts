@@ -37,3 +37,31 @@ export function trackQuoteGenerated(params: { quoteId: string; service: string; 
   });
   return true;
 }
+
+export function trackSeoEnquiryGenerated(params: { enquiryId: string; packageName: string; budget: string; utmSource?: string; landingPage?: string }): boolean {
+  const send = gtag();
+  if (!send) return false;
+  send("event", "generate_lead", {
+    form_name: "seo_enquiry",
+    lead_id: params.enquiryId,
+    lead_needs: params.packageName,
+    lead_budget: params.budget,
+    lead_utm_source: params.utmSource ?? "",
+    lead_landing_page: params.landingPage ?? "",
+  });
+  return true;
+}
+
+export type ContactEvent = "whatsapp_click" | "phone_click" | "email_click";
+
+export function contactEventFor(href: string): ContactEvent | null {
+  if (href.startsWith("https://wa.me/")) return "whatsapp_click";
+  if (href.startsWith("tel:")) return "phone_click";
+  if (href.startsWith("mailto:")) return "email_click";
+  return null;
+}
+
+// A click shows intent to get in touch. It does not prove that a message was sent or a call was made.
+export function trackContactClick(name: ContactEvent): void {
+  gtag()?.("event", name, { page_path: window.location.pathname });
+}
